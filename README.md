@@ -1,5 +1,7 @@
 # Solution to Design V1.0
 
+> **About this repo** · This is the `Solution to Design V1.0` folder of `wiom-tech/wiom-builder-documents`, as its own repo (lean structure, with the plain-language, learning and speed changes). Where a file says `Solution to Design V1.0/`, read it as the root of this repo. The folders `context/`, `csp-design-builder/` and `customer-design-builder/` are copies kept as they are (see `VENDORED.md`).
+
 **Status:** v1.5 DRAFT, awaiting Ashish Agrawal's lock · **Built:** 2026-11-23 · pass-E and happy-flow speed-ups 2026-11-25 · the storyboard at Gate W·V 2026-11-26 · the agent owns the solution within its mandate 2026-11-30 · **To run it:** paste [`RUN_PROMPT.md`](RUN_PROMPT.md) to Claude with this folder's path and the PRD.
 
 > **What's changing and why:** [`IMPROVEMENTS.md`](IMPROVEMENTS.md).
