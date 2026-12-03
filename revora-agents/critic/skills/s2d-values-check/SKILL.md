@@ -5,7 +5,7 @@ description: Scores the built pass against Wiom's values from the prototype's ca
 
 # Values check (F10, E10)
 
-Lanes (paths relative to `<docs>/Solution to Design V1.0/`):
+Lanes (paths relative to `<docs>/Solution to Design V2.0/`):
 - CSP: `<CSP>/00-shared/agents/wioms-way.md`
 - Customer: `<CUS>/00-shared/agents/customer-wioms-way.md`
 

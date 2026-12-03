@@ -5,7 +5,7 @@ description: Draws the storyboard for Gate W·V, each happy flow of the solution
 
 # Storyboard (S4d) and its change rounds
 
-Procedure: §4 override 8; §6 (S4d, S4e); §7 "S4d, S4e — the storyboard, beside the critic" and "Gate W·V — the solution workflow and its storyboard"; §11; R3, R4, R8. Lane: `01-solution-to-design-agent/agents/storyboard-agent.md`. Format: `01-solution-to-design-agent/formats/storyboard-format.md`. Kit: `01-solution-to-design-agent/skills/solution-storyboard/kit/` (`PARTS.md`, `build_storyboard.py`, `storyboard.html`). Paths relative to `<docs>/Solution to Design V1.0/`. Contracts RV-1, RV-14, RV-15.
+Procedure: §4 override 8; §6 (S4d, S4e); §7 "S4d, S4e — the storyboard, beside the critic" and "Gate W·V — the solution workflow and its storyboard"; §11; R3, R4, R8. Lane: `01-solution-to-design-agent/agents/storyboard-agent.md`. Format: `01-solution-to-design-agent/formats/storyboard-format.md`. Kit: `01-solution-to-design-agent/skills/solution-storyboard/kit/` (`PARTS.md`, `build_storyboard.py`, `storyboard.html`). Paths relative to `<docs>/Solution to Design V2.0/`. Contracts RV-1, RV-14, RV-15.
 
 You apply the storyboard lane yourself (contracts RV-1). Read the lane, the format and `PARTS.md` in full. The lane's hard rules bind you: draw the workflow and nothing else, happy flows only, shipped screens on their capture, kit parts only, every string a marked draft, never a change after the lock.
 
@@ -19,14 +19,14 @@ You apply the storyboard lane yourself (contracts RV-1). Read the lane, the form
 
 ## Input
 
-`run-state.md`, `MISSION_NOTEBOOK.md`, `SOLUTION_WORKFLOW.md` (the version this run wrote or confirmed), `PRD_TRACE.md` §3, each app folder's `PERSONA_BRIEF.md`, (CSP) `SHIPPED_BASELINE.md` and `baseline/` (unzip `csp/baseline.zip` when the folder is not there), (customer) `CODE_TRUTH_REPORT.md`. A change round also: the gate reply and `STORYBOARD_REVIEW.md`. A redraw also: the previous `storyboard.json`.
+`run-state.md`, `MISSION_NOTEBOOK.md`, `SOLUTION_WORKFLOW.md` (the version this run wrote or confirmed), `PRD_TRACE.md` §3, each app folder's `PERSONA_BRIEF.md`, `SHIPPED_BASELINE.md` and `baseline/` (screenshots from the app's screenshot repo; unzip `<app>/baseline.zip` when the folder is not there), and `CODE_TRUTH_REPORT.md` for a `CODE ONLY` screen. A change round also: the gate reply and `STORYBOARD_REVIEW.md`. A redraw also: the previous `storyboard.json`.
 
 ## Steps: draw and change round
 
 1. **Keep the old version.** Before any redraw, move `storyboard.json` to `storyboard.<YYYYMMDD-HHMM>.json` and `STORYBOARD.md` to `STORYBOARD.<YYYYMMDD-HHMM>.md`. Never overwrite.
 2. **Draw** as the lane's method says (steps 1–6): one flow per `HF-`, each shipped screen on its capture with the new part placed in (an `insert` or an `overlay`; coordinates on a 360-wide screen), new screens from the kit's parts, draft strings with `"copy": "draft"`, each open `DD-` as a board (or `"board": false` with the reason), a `key` on each tapped part and a `tap` on each screen step. A redraw raises `version`, changes only the touched screens and steps, and adds a `changes` row per step quoting the reason (the critic's finding, the amendment, or the builder's note verbatim).
 3. **A note that changes a flow, a step or a screen of the workflow** is not a storyboard change: raise `SB-WORKFLOW-GAP`, and route the run to `guide:workflow-fix` (gate intake writes that note).
-4. **Build and check**, from `<docs>/Solution to Design V1.0/`:
+4. **Build and check**, from `<docs>/Solution to Design V2.0/`:
    - `python3 -I 01-solution-to-design-agent/skills/solution-storyboard/kit/build_storyboard.py <run>/storyboard.json` writes `STORYBOARD.html` and `STORYBOARD.md` in the run folder. A FAIL line is yours to fix in `storyboard.json`; never edit the built files.
    - `python3 01-solution-to-design-agent/checks/s2dcheck.py storyboard <run>/SOLUTION_WORKFLOW.md <run>/storyboard.json`. Fix until it passes.
    - No `--png` here: the App Builder exports the screens at F9, on a machine with Chrome (contracts RV-15).

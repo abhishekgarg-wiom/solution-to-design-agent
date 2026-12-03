@@ -1,6 +1,6 @@
 """Tests for ds_index.py: the index lists every heading and table with its line, and skips code blocks.
 
-Run: python3 -m unittest discover -s "Solution to Design V1.0/01-solution-to-design-agent/checks" -v
+Run: python3 -m unittest discover -s "Solution to Design V2.0/01-solution-to-design-agent/checks" -v
 """
 import contextlib
 import io

@@ -1,6 +1,6 @@
 # Storyboard kit: parts and tokens
 
-Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-26). Read by storyboard-agent (S4d) to draw screens, and by ui-elements (F3) as the first guess for each slot's component under override 8. Paths are relative to the root of `Solution to Design V1.0/`.
+Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-26). Read by storyboard-agent (S4d) to draw screens, and by ui-elements (F3) as the first guess for each slot's component under override 8. Paths are relative to the root of `Solution to Design V2.0/`.
 
 Contents: 1 What the kit is · 2 Screens · 3 Parts · 4 Tokens · 5 What the kit does not have
 

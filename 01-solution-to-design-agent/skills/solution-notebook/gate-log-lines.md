@@ -12,6 +12,7 @@ SOURCE <file> <version> SHA-256 <first 12> — from <who>, <how received>
 APP <CSP|Customer|CSP + Customer> — from PRD <ids or sections>[; asked: "<question>" → "<answer>"]
 REPO <owner/repo> @ <commit> (base, <CSP|Customer>)   (the app repo; S0, or a move ruled by the builder)
 REPO <owner/repo> @ <commit> (read only) | REPO <owner/repo> — cannot read: <why>
+SCREENSHOTS <owner/repo> @ <commit> (<CSP|Customer>) — <n> flows, latest run <date> | SCREENSHOTS <owner/repo> — cannot read: <why>   (S0, or again on a base move; override 16)
 CONTEXT context/ @ <commit> (content hash <hash>, from VENDORED.md) — CSP and Customer   (S0; override 9)
 RULING CONTEXT by <name>, <ts> — "<words>" — <the rule, the two files, what the run reads>
 ENV-PATCH <app> <file> SHA-256 <first 12> — <why>; carried as the run branch's first commit at F8
@@ -22,6 +23,7 @@ LAUNCHED <lane> + <lane> (<stage> + <stage>) as one agent — from `<file>`, `<f
 LAUNCHED <lane> (<stage>) — pen held by the operator — from `<file>` — out: <file> — scope: <the small scope>   (§3)
 APPLIED <skill> (<stage>) — out: <file> <version>
 CHECK <trace|workflow|corners|coverage|context> — PASS | FAIL (<n> lines) — s2dcheck.py
+CHECK baseline <app> — PASS | FAIL (<n> lines) — s2dcheck.py; screens <n>: captured <n>, CODE ONLY <n>, MAY DIFFER FROM BASE <n>   (S2, F1b, E1b)
 CHECK amends <app> — <n> pass-F lines changed or removed in <k> files → <ids raised as -AMENDS-F | none> — s2dcheck.py
 <stage> DONE — <file> present; <n> flags → §6
 CRITIC <PRD|WORKFLOW|COVERAGE> mode on <file> v<n> — PASS | PUSHBACK (<k>) | BLOCK [— IN-SESSION, not independent]

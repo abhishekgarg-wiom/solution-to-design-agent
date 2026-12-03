@@ -5,7 +5,7 @@ description: Checks that every app-facing PRD item and every corner case is in t
 
 # Coverage (E12) and the pass-E route
 
-Lane: `01-solution-to-design-agent/agents/solution-critic-agent.md`, "Verdicts", "COVERAGE mode" and "Hard rules" (paths relative to `<docs>/Solution to Design V1.0/`). Format: `01-solution-to-design-agent/formats/coverage-format.md`. Procedure: §8 "E10–E12" and "When the gate cannot be reached as things stand". Contracts §8 and RV-6: the **confirm** run only, on E9's capture; `COVERAGE.PRE.md` is not written.
+Lane: `01-solution-to-design-agent/agents/solution-critic-agent.md`, "Verdicts", "COVERAGE mode" and "Hard rules" (paths relative to `<docs>/Solution to Design V2.0/`). Format: `01-solution-to-design-agent/formats/coverage-format.md`. Procedure: §8 "E10–E12" and "When the gate cannot be reached as things stand". Contracts §8 and RV-6: the **confirm** run only, on E9's capture; `COVERAGE.PRE.md` is not written.
 
 ## Input
 
@@ -14,7 +14,7 @@ The run folder (contracts §6). You read: `run-state.md`, `MISSION_NOTEBOOK.md` 
 ## Steps
 
 1. Run COVERAGE mode as the lane says: for every app-facing trace row and every `CC-` row, find the capture that shows it and read the dump text; `RULED` only with its `RULING` line; a behaviour in the APK that no PRD item or `DD-` ruling asks for is a finding.
-2. Write `<app>/COVERAGE.md` with `flow.json` ids in "Shown in" (an earlier one moved to `COVERAGE.<YYYYMMDD-HHMM>.md` first), then run from `<docs>/Solution to Design V1.0/`:
+2. Write `<app>/COVERAGE.md` with `flow.json` ids in "Shown in" (an earlier one moved to `COVERAGE.<YYYYMMDD-HHMM>.md` first), then run from `<docs>/Solution to Design V2.0/`:
    `python3 01-solution-to-design-agent/checks/s2dcheck.py coverage <run>/PRD_TRACE.md <run>/<app>/COVERAGE.md <run>/<app>/prototype/capture/flow.json --corners <run>/<app>/CORNER_CASES.md`. Fix your own file until it passes; the verdict is yours.
 3. Do not head the report `IN-SESSION` (contracts RV-1).
 4. Notebook lines: `LAUNCHED solution-critic-agent (E12) …` and the verdict.

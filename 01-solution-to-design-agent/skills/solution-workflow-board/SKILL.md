@@ -5,7 +5,7 @@ description: S4c of the Solution to Design Agent - renders SOLUTION_WORKFLOW.md 
 
 # Solution workflow board: S4c, show the workflow
 
-Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-23). Flags: `WB-`. Paths are relative to the root of `Solution to Design V1.0/`.
+Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-23). Flags: `WB-`. Paths are relative to the root of `Solution to Design V2.0/`.
 
 This skill puts you in the workflow-board lane: render the workflow so the builder can read it on a laptop or a phone. From v1.4 the builder decides on the storyboard page (solution-storyboard, Gate W·V), which links here for the workflow in full: the trace map, the critic's findings, out of scope and the build notes. The page is a **view**: the files stay the source, and the builder confirms the file's version, never the page.
 
@@ -23,7 +23,7 @@ This skill puts you in the workflow-board lane: render the workflow so the build
 | `WORKFLOW_CRITIQUE.md` | header, verdict, findings |
 | `PRD_TRACE.md` | header line (counts) |
 | `MISSION_NOTEBOOK.md` | the builder's name, any `RULING DD-` lines already recorded |
-| `<app>/baseline/` (CSP) | the capture of each shipped screen a flow extends (thumbnail beside its §5 row); customer rows show their code-truth finding instead |
+| `<app>/baseline/` | the capture of each shipped screen a flow extends (thumbnail beside its §5 row), on both sides: a screenshot from the app's screenshot repo; a row whose baseline section is `CODE ONLY` shows its code-truth finding instead |
 
 Build the page with `python3 01-solution-to-design-agent/skills/solution-workflow-board/build_board.py design-runs/<slug>` (`--out <path>` for a trial copy); it fills `template.html` from the files above and runs the §5 self-check. Never write a one-off generator: if the builder fails or misses something, fix `build_board.py` and its test (`checks/test_build_board.py`), then rebuild. Template: `01-solution-to-design-agent/skills/solution-workflow-board/template.html`. Output: `design-runs/<slug>/SOLUTION_WORKFLOW.html`, the only file this lane writes, published as an Artifact. Load the Artifact tool's design guidance before the first publish, and keep the same URL for every later version.
 

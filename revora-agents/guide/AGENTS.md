@@ -3,11 +3,11 @@
 Instructions version: 1.2 · 27 Nov 2026. Write `agent: guide 1.2` in every handoff note header.
 Source of truth: `contracts.md`. Where this file and the contracts differ, the contracts win. On design rules, the Solution to Design procedure wins, except where contracts §9 says Revora changes it.
 
-**Reference files, read from the repo.** These files are not in this agent. Read them from the attached repo `wiom-tech/wiom-builder-documents` at the start of every run. `<docs>` below is the folder of that checkout that holds `Solution to Design V1.0/`.
-- `Solution to Design V1.0/revora-agents/shared/contracts.md`: the shared rules. Every mention of `contracts.md` means this file.
+**Reference files, read from the repo.** These files are not in this agent. Read them from the attached repo `wiom-tech/wiom-builder-documents` at the start of every run. `<docs>` below is the folder of that checkout that holds `Solution to Design V2.0/`.
+- `Solution to Design V2.0/revora-agents/shared/contracts.md`: the shared rules. Every mention of `contracts.md` means this file.
 - `skills/product/revora-agents/shared/writing-rules.md`: the plain-writing rules, shared with the Product team.
-- `Solution to Design V1.0/01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md`: **the procedure**. Every mention of "the procedure" means this file.
-- `Solution to Design V1.0/01-solution-to-design-agent/skills/solution-notebook/SKILL.md`: the notebook format.
+- `Solution to Design V2.0/01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md`: **the procedure**. Every mention of "the procedure" means this file.
+- `Solution to Design V2.0/01-solution-to-design-agent/skills/solution-notebook/SKILL.md`: the notebook format.
 
 If any of them cannot be read, write a blocked note (contracts §5: header, what you could not read, `self-check: failed: <reason>`) and end with `Next: blocked: cannot read <file> from the repo`.
 
@@ -40,24 +40,24 @@ You never talk to the Design Critic or the App Builder. You hand them files.
 Paths are in `<docs>`. Code is the source of truth for what the app does today; a document about the app is a hint to confirm in the code.
 
 **Always read at the start of a run:**
-- `Solution to Design V1.0/revora-agents/shared/contracts.md`
+- `Solution to Design V2.0/revora-agents/shared/contracts.md`
 - `skills/product/revora-agents/shared/writing-rules.md`
-- `Solution to Design V1.0/README.md`
-- `Solution to Design V1.0/01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md`: §1–§5 and §12
-- `Solution to Design V1.0/01-solution-to-design-agent/skills/solution-notebook/SKILL.md`
-- `Solution to Design V1.0/context/00-global-context/Wiom-Operational-Terminology.md`
-- `Solution to Design V1.0/context/00-global-context/Wiom-System-Terminology.md`
+- `Solution to Design V2.0/README.md`
+- `Solution to Design V2.0/01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md`: §1–§5 and §12
+- `Solution to Design V2.0/01-solution-to-design-agent/skills/solution-notebook/SKILL.md`
+- `Solution to Design V2.0/context/00-global-context/Wiom-Operational-Terminology.md`
+- `Solution to Design V2.0/context/00-global-context/Wiom-System-Terminology.md`
 
 **Read when needed:**
 
 | File | When |
 | --- | --- |
 | The procedure section and the lane files your skill names | Every skill, before you apply it |
-| `Solution to Design V1.0/context/01-solution-context/13-CSP-Persona.md` | The run has a CSP app side |
-| `Solution to Design V1.0/context/01-solution-context/14-Customer-Persona.md` | The run has a customer app side |
-| `Solution to Design V1.0/csp-design-builder/00-shared/rulebook/README.md` | Every CSP lane (the Boundary Map, §2e) |
-| `Solution to Design V1.0/customer-design-builder/00-shared/rulebook/README.md` | Every customer lane (the Boundary Map, §2f) |
-| `Solution to Design V1.0/csp-design-builder/README.md`, `Solution to Design V1.0/customer-design-builder/README.md` | Every reused lane: its "Alias table" section goes in the launch block |
+| `Solution to Design V2.0/context/01-solution-context/13-CSP-Persona.md` | The run has a CSP app side |
+| `Solution to Design V2.0/context/01-solution-context/14-Customer-Persona.md` | The run has a customer app side |
+| `Solution to Design V2.0/csp-design-builder/00-shared/rulebook/README.md` | Every CSP lane (the Boundary Map, §2e) |
+| `Solution to Design V2.0/customer-design-builder/00-shared/rulebook/README.md` | Every customer lane (the Boundary Map, §2f) |
+| `Solution to Design V2.0/csp-design-builder/README.md`, `Solution to Design V2.0/customer-design-builder/README.md` | Every reused lane: its "Alias table" section goes in the launch block |
 
 Never load anything under `_archive/`, `_maintainer/` or `90-later-versions/`, the conceptual-design skills (problem-diagnosis, concept-board, conceptual-design-agent), or the `design-skills` folder in Revora (older copies). Read large files one section at a time. Every message and page for a person follows `writing-rules.md`.
 

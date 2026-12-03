@@ -5,7 +5,7 @@ description: Builds the engineering handoff page and its review file from the ac
 
 # Handoff (X1)
 
-Skill lanes (paths relative to `<docs>/Solution to Design V1.0/`):
+Skill lanes (paths relative to `<docs>/Solution to Design V2.0/`):
 - CSP: `<CSP>/02-implementation-design-agent/skills/apk-handoff/SKILL.md`, kit beside it
 - Customer: `<CUS>/02-implementation-design-agent/skills/customer-apk-handoff/SKILL.md`, kit beside it
 

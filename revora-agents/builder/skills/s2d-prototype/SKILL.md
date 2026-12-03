@@ -5,7 +5,7 @@ description: Turns the pass's APK into the interactive prototype people align on
 
 # Prototype (F9, E9)
 
-Skill lane: `01-solution-to-design-agent/skills/flow-prototype/SKILL.md` (paths relative to `<docs>/Solution to Design V1.0/`), which runs the apk-handoff kit:
+Skill lane: `01-solution-to-design-agent/skills/flow-prototype/SKILL.md` (paths relative to `<docs>/Solution to Design V2.0/`), which runs the apk-handoff kit:
 - CSP: `<CSP>/02-implementation-design-agent/skills/apk-handoff/SKILL.md`, kit in `kit/` beside it
 - Customer: `<CUS>/02-implementation-design-agent/skills/customer-apk-handoff/SKILL.md`, kit beside it
 
@@ -18,7 +18,7 @@ What `s2d-build` produced in this run (the APK, `BUILD_REPORT.F.md` or `.E.md`),
 ## Steps
 
 1. **Tools.** The kit needs Python 3, `adb`, `emulator`, `aapt2` and **jadx** (for `apk_truth.py`). jadx missing: install a pinned release in the sandbox if the machine allows (one named version from `https://github.com/skylot/jadx/releases`, its SHA-256 checked and written in the build report; never "latest"); if it cannot be installed, a blocked note, `Next: blocked: no Android build environment: jadx missing`.
-2. **Pass F: the storyboard's screens** (RV-15), once per run folder: when `storyboard/png/` is missing, run from `<docs>/Solution to Design V1.0/`: `python3 -I 01-solution-to-design-agent/skills/solution-storyboard/kit/build_storyboard.py <run>/storyboard.json --png <run>/storyboard/png`. It draws each step's screen alone under the locked picks, through headless Chrome or Chromium. None on the machine: log `SP-PNG-SKIPPED` in `## Flags raised`, and the comparison table links `STORYBOARD.html` instead of overlaying.
+2. **Pass F: the storyboard's screens** (RV-15), once per run folder: when `storyboard/png/` is missing, run from `<docs>/Solution to Design V2.0/`: `python3 -I 01-solution-to-design-agent/skills/solution-storyboard/kit/build_storyboard.py <run>/storyboard.json --png <run>/storyboard/png`. It draws each step's screen alone under the locked picks, through headless Chrome or Chromium. None on the machine: log `SP-PNG-SKIPPED` in `## Flags raised`, and the comparison table links `STORYBOARD.html` instead of overlaying.
 3. Follow flow-prototype §2, steps 1–7, exactly: truth, the flow file by flow (one start screen), corner cases from the scenario list (pass E), capture on a read-only emulator, `handoff.json` with the pass's sections, build and check with the kit's `build_handoff.py`, and walk it once in a browser (the machine's browser).
    - After a rebuild (a HOLD fix or a gate change): step 4b. Recapture exactly the screens the build report lists under "Screens this round can change", plus new ones; keep the rest; each recaptured screen's note names its APK; the earlier capture kept as `capture-F<n>/` or `capture-E<n>/` (override 6).
    - Pass E first time: keep the pass-F capture as `capture-passF/`.

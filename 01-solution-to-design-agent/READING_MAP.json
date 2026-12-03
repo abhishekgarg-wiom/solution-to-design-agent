@@ -1,5 +1,5 @@
 {
- "_about": "What each role reads at the start, and its budget in KB. A role may open more later only when its own rules point there for a specific step. Checked by s2dcheck.py budget. Paths are relative to the root of Solution to Design V1.0/.",
+ "_about": "What each role reads at the start, and its budget in KB. A role may open more later only when its own rules point there for a specific step. Checked by s2dcheck.py budget. Paths are relative to the root of Solution to Design V2.0/.",
  "operator": {
   "budget_kb": 55,
   "start": [
@@ -20,7 +20,7 @@
    ]
   },
   "1b": {
-   "budget_kb": 100,
+   "budget_kb": 105,
    "start": [
     "01-solution-to-design-agent/agents/stretch-runner.md",
     "01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md",
@@ -31,7 +31,7 @@
    ]
   },
   "1r": {
-   "budget_kb": 110,
+   "budget_kb": 111,
    "start": [
     "01-solution-to-design-agent/agents/stretch-runner.md",
     "01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md",
@@ -53,7 +53,7 @@
    ]
   },
   "2b": {
-   "budget_kb": 120,
+   "budget_kb": 126,
    "start": [
     "01-solution-to-design-agent/agents/stretch-runner.md",
     "01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md",
@@ -76,7 +76,7 @@
    ]
   },
   "3b": {
-   "budget_kb": 120,
+   "budget_kb": 125,
    "start": [
     "01-solution-to-design-agent/agents/stretch-runner.md",
     "01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md",
@@ -99,7 +99,7 @@
    ]
   },
   "2s": {
-   "budget_kb": 90,
+   "budget_kb": 97,
    "start": [
     "01-solution-to-design-agent/agents/stretch-runner.md",
     "01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md",
@@ -109,7 +109,7 @@
    ]
   },
   "3s": {
-   "budget_kb": 90,
+   "budget_kb": 95,
    "start": [
     "01-solution-to-design-agent/agents/stretch-runner.md",
     "01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md",

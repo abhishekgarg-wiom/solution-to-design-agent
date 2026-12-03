@@ -6,7 +6,7 @@ description: >-
 
 # Solution storyboard: S4e and Gate W·V, show the solution and take the review
 
-Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-26). Flags: `SP-`. Paths are relative to the root of `Solution to Design V1.0/`.
+Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-26). Flags: `SP-`. Paths are relative to the root of `Solution to Design V2.0/`.
 
 This skill puts you in the storyboard-page lane: turn `storyboard.json` into the page the builder decides on, keep it current through every change round, and bring their marks back into the run's record. The page is a **view**: `storyboard.json` stays the source, and a mark on the page is not a ruling until the builder confirms it in chat (procedure §7, Gate W·V).
 

@@ -5,7 +5,7 @@ description: Assembles a pass package (PASS_F.md or PASS_E.md) for the build, th
 
 # Package: pass packages, gate turns, the final package
 
-Procedure: §7 "`PASS_F.md`", "Gate F — the happy flows, as built against the storyboard"; §8 "E1–E7, Gate L·E", "When the gate cannot be reached as things stand", "Gate E"; §9 "X1", "`SOLUTION_PACKAGE.md`", "Hand off"; §10. Contracts §7, §8 and RV-3. Paths relative to `<docs>/Solution to Design V1.0/`.
+Procedure: §7 "`PASS_F.md`", "Gate F — the happy flows, as built against the storyboard"; §8 "E1–E7, Gate L·E", "When the gate cannot be reached as things stand", "Gate E"; §9 "X1", "`SOLUTION_PACKAGE.md`", "Hand off"; §10. Contracts §7, §8 and RV-3. Paths relative to `<docs>/Solution to Design V2.0/`.
 
 ## Input
 

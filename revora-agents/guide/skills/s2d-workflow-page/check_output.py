@@ -15,7 +15,7 @@ run-state  checks run-state.md: the header lines in order, the counters, the
 
 Exit 0 pass, 1 fail (one line per problem), 2 usage error.
 Python 3 standard library only. The master copy lives in
-Solution to Design V1.0/revora-agents/scripts/; each skill carries a copy
+Solution to Design V2.0/revora-agents/scripts/; each skill carries a copy
 (scripts/sync_copies.py). Never edit a copy.
 """
 import os

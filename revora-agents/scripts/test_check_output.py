@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for check_output.py and sync_copies.py.
 
-Run: python3 -m unittest discover -s "Solution to Design V1.0/revora-agents/scripts" -v
+Run: python3 -m unittest discover -s "Solution to Design V2.0/revora-agents/scripts" -v
 Each test breaks a copy of the synthetic fixture (fixtures/run/) on purpose and
 confirms the check fails, so a check that passes everything is caught.
 """

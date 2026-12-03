@@ -103,10 +103,10 @@ The agent's files and logs use short codes. You never need them, but if you see 
 
 | Code | Plain name | What happens there |
 |---|---|---|
-| S0 | Start | The PRD is saved, the app is picked, today's app code is fetched |
+| S0 | Start | The PRD is saved, the app is picked, today's app code and its screenshots are fetched |
 | S1, S1b | Read the PRD | Every line of the PRD listed, then checked for gaps; gaps become questions for the PM |
 | S1c | Quick first idea (optional) | A clickable prototype from the PRD alone: every journey and case, and the open questions; no need to reply |
-| S2 | Today's app | What the app shows today in this area, with screenshots |
+| S2 | Today's app | What the app shows today in this area, with screenshots from the app's screenshot collection (nothing is built) |
 | S3 | The users | Who uses this and in what moment |
 | S4, S4b, S4c | The solution, step by step | How it works for the user, checked against the PRD, shown on a page |
 | S4d, S4e | Draft screens | The main journeys drawn as phone screens, on a page you can review |

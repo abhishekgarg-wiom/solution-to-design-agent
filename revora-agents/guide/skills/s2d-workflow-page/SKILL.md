@@ -5,7 +5,7 @@ description: Builds the two Gate W·V pages, the storyboard page the builder rev
 
 # Gate W·V pages (S4c, S4e) and the Gate W·V turn
 
-Procedure: §7 "S4, S4b, S4c", "S4d, S4e" and "Gate W·V — the solution workflow and its storyboard". Skill lanes: `01-solution-to-design-agent/skills/solution-workflow-board/SKILL.md` with its `template.html`, and `01-solution-to-design-agent/skills/solution-storyboard/SKILL.md` with its kit (paths relative to `<docs>/Solution to Design V1.0/`). Contracts §7, RV-3 and RV-16. The Next value is still `gate-w`: it names Gate W·V.
+Procedure: §7 "S4, S4b, S4c", "S4d, S4e" and "Gate W·V — the solution workflow and its storyboard". Skill lanes: `01-solution-to-design-agent/skills/solution-workflow-board/SKILL.md` with its `template.html`, and `01-solution-to-design-agent/skills/solution-storyboard/SKILL.md` with its kit (paths relative to `<docs>/Solution to Design V2.0/`). Contracts §7, RV-3 and RV-16. The Next value is still `gate-w`: it names Gate W·V.
 
 ## Input
 

@@ -5,7 +5,7 @@ description: Checks the finished pass-E package for mechanical conformance again
 
 # Design QA (E11)
 
-Lanes (paths relative to `<docs>/Solution to Design V1.0/`):
+Lanes (paths relative to `<docs>/Solution to Design V2.0/`):
 - CSP: `<CSP>/02-implementation-design-agent/agents/design-qa-agent.md`
 - Customer: `<CUS>/02-implementation-design-agent/agents/customer-design-qa-agent.md`
 

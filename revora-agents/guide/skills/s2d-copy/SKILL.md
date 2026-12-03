@@ -5,7 +5,7 @@ description: Runs the copy lane for a pass, first as a draft while the spec draf
 
 # Copy (F7, E7) and the spec-lock sitting
 
-Procedure: §4 override 7, §7 "Gate L·F — spec lock" and "F7", §8 "E1–E7, Gate L·E"; R5. The I-procedure's "† Copy-stage gate" and Gate L. Lanes (paths relative to `<docs>/Solution to Design V1.0/`):
+Procedure: §4 override 7, §7 "Gate L·F — spec lock" and "F7", §8 "E1–E7, Gate L·E"; R5. The I-procedure's "† Copy-stage gate" and Gate L. Lanes (paths relative to `<docs>/Solution to Design V2.0/`):
 - CSP: `<CSP>/02-implementation-design-agent/agents/copy-agent.md`
 - Customer: `<CUS>/02-implementation-design-agent/agents/customer-copy-agent.md`, after `<CUS>/02-implementation-design-agent/agents/customer-belief-stabilization-agent.md` (the chat-key belief gate) when chat keys exist
 

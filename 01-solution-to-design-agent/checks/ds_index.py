@@ -17,7 +17,7 @@ read: csp-design-builder/02-implementation-design-agent/skills/wiom-design-syste
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]  # Solution to Design V1.0/
+ROOT = Path(__file__).resolve().parents[2]  # Solution to Design V2.0/
 DEFAULT = ROOT / 'csp-design-builder' / '02-implementation-design-agent' / 'skills' / 'wiom-design-system' / 'skills'
 
 

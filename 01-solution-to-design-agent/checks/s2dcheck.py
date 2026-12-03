@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""s2dcheck.py: mechanical checks for Solution to Design V1.0 run files.
+"""s2dcheck.py: mechanical checks for Solution to Design V2.0 run files.
 
 Structure only. It proves that every PRD item is traced, placed, covered and cited; it never judges
 whether a flow or a design is right (that is solution-critic-agent's lane).
@@ -19,6 +19,7 @@ whether a flow or a design is right (that is solution-critic-agent's lane).
   s2dcheck.py budget [--map READING_MAP.json]              what each role reads at the start stays within its budget
   s2dcheck.py logline MISSION_NOTEBOOK.md "ENTRY"          write one gate-log line into §5, stamped by the clock; refuses one out of order or ahead of it
   s2dcheck.py names LANE_FILE --plan FILE [FILE ...]       names (screens, states, keys, components) a lane file uses that no plan file gives
+  s2dcheck.py baseline SHIPPED_BASELINE.md [--screens CLONE]  every capture copied unchanged from the screenshot repo (override 16)
 
 Exit 0 on PASS, 1 on FAIL. Python 3, standard library only.
 """
@@ -29,7 +30,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-FOLDER = Path(__file__).resolve().parents[2]          # Solution to Design V1.0/
+FOLDER = Path(__file__).resolve().parents[2]          # Solution to Design V2.0/
 TOKENS = {'<CSP>': FOLDER / 'csp-design-builder', '<CUS>': FOLDER / 'customer-design-builder'}
 VENDORED = ('csp-design-builder', 'customer-design-builder', 'context')  # copies: checked by sync_lanes.py
 
@@ -1444,6 +1445,130 @@ def cmd_budget(a):
     return rep.done()
 
 
+BASE_HEAD = re.compile(r'^#\s+Shipped Baseline\s+[—-]\s+.+@\s*`?([0-9a-f]{7,40})\b', re.M)
+BASE_SRC = re.compile(r'Captures:?\**:?\s*`?([\w.-]+/[\w.-]+)`?\s*@\s*`?([0-9a-f]{7,40})`?')
+BASE_PAIR = re.compile(r'`(baseline/[^`]+?\.png)`\s*(?:←|<-)\s*`([^`]+?\.png)`')
+BASE_FILE = re.compile(r'baseline/[^\s`()]+?\.png')
+SHA = re.compile(r'\b[0-9a-f]{7,40}\b')
+NO_CAPTURE = ('CD-NO-CAPTURE', 'CD-BASELINE-MISSING')
+
+
+def _baseline_sections(text):
+    """(heading, body) for each screen section: a '## ' heading of the form '<id> — <what renders it>'.
+    Other '## ' headings (an index, open flags, role differences) end the previous section and are not screens."""
+    out, cur, body = [], None, []
+    for line in text.splitlines():
+        if line.startswith('## ') or line.startswith('# '):
+            if cur is not None:
+                out.append((cur, '\n'.join(body)))
+            cur, body = (line[3:].strip(), []) if line.startswith('## ') and ' — ' in line else (None, [])
+        elif cur is not None:
+            body.append(line)
+    if cur is not None:
+        out.append((cur, '\n'.join(body)))
+    return out
+
+
+def _screenshot_bytes(clone, commit, rel):
+    """The file as the screenshot repo holds it at the recorded commit (git show), else the working tree's."""
+    if (clone / '.git').exists() and commit:
+        import subprocess
+        r = subprocess.run(['git', '-C', str(clone), 'show', f'{commit}:{rel}'], capture_output=True)
+        if r.returncode == 0:
+            return r.stdout
+    f = clone / rel
+    return f.read_bytes() if f.is_file() else None
+
+
+def cmd_baseline(a):
+    """Override 16: the baseline's captures are screenshots copied unchanged from the app's screenshot repo.
+    The header names the screenshot repo and commit; each screen section pairs every capture with its source
+    (`baseline/<file>.png` ← `<folder>/<file>.png`, where `…/` repeats the previous folder), or is CODE ONLY
+    with CD-NO-CAPTURE; a capture marked MAY DIFFER FROM BASE names commits and CD-STALE; with --screens,
+    every capture is byte-identical to its source at the recorded commit (superseded ones are not compared)."""
+    rep = Report('baseline')
+    path = Path(a.baseline)
+    text = read(path)
+    root = path.parent
+    clone = Path(a.screens) if a.screens else None
+    if clone is not None and not clone.is_dir():
+        rep.fail(f'--screens {clone} is not a folder')
+        clone = None
+    if not BASE_HEAD.search(text):
+        rep.fail('no "# Shipped Baseline — <slug> @ <commit>" header: the rows must name the base commit they were read at')
+    first = text.find('\n## ')
+    src = BASE_SRC.search(text if first < 0 else text[:first])
+    if not src:
+        rep.fail('the header names no screenshot source: "- **Captures:** `<owner/repo>` @ `<commit>`, Maestro runs of <date>"')
+    commit = src.group(2) if src else None
+    sections = _baseline_sections(text)
+    if not sections:
+        rep.fail('no screen sections ("## <id> — <what renders it>")')
+    paired = {}
+    for head, body in sections:
+        prev = None
+        for m in BASE_PAIR.finditer(body):
+            source = m.group(2).strip()
+            if source.startswith(('…/', '.../')) and prev:
+                source = prev + '/' + source.split('/', 1)[1]
+            prev = source.rsplit('/', 1)[0] if '/' in source else prev
+            paired.setdefault(m.group(1), (head, source, 'superseded' in (head + body).lower()
+                                           and 'superseded' in body[max(0, m.start() - 200):m.end() + 80].lower() or 'superseded' in head.lower()))
+    counts = {'captured': 0, 'CODE ONLY': 0, 'MAY DIFFER FROM BASE': 0}
+    compared = 0
+    for head, body in sections:
+        sid = head.split(' — ')[0].strip()
+        files = list(dict.fromkeys(BASE_FILE.findall(body)))
+        pairs = [m.group(1) for m in BASE_PAIR.finditer(body)]
+        if not pairs:
+            if 'CODE ONLY' in body or 'CODE ONLY' in head:
+                counts['CODE ONLY'] += 1
+                if not any(c in body for c in NO_CAPTURE):
+                    rep.fail(f'{sid}: CODE ONLY without CD-NO-CAPTURE and the flows searched')
+            else:
+                rep.fail(f'{sid}: no capture (`baseline/<file>.png` ← `<folder>/<file>.png`) and not marked CODE ONLY with CD-NO-CAPTURE')
+            continue
+        counts['captured'] += 1
+        for f in files:
+            if f not in paired:
+                rep.fail(f'{sid}: {f} names no source (`{f}` ← `<folder>/<file>.png`)')
+        for f in pairs:
+            local = root / f
+            if not local.is_file():
+                rep.fail(f'{sid}: {f} is cited and not in {root / "baseline"}')
+                continue
+            _, source, superseded = paired[f]
+            if source.startswith(('…/', '.../')):
+                rep.fail(f'{sid}: {f} ← {source}: "…/" with no folder before it to repeat')
+                continue
+            if clone is None or superseded:
+                continue
+            want = _screenshot_bytes(clone, commit, source)
+            if want is None:
+                rep.fail(f'{sid}: {f} ← {source}, which is not in {clone}' + (f' at {commit}' if commit else ''))
+            elif want != local.read_bytes():
+                rep.fail(f'{sid}: {f} is not a byte-identical copy of {source} (never crop, resize or retouch)')
+            else:
+                compared += 1
+        stale = [ln for ln in body.splitlines() if 'MAY DIFFER FROM BASE' in ln]
+        if stale:
+            counts['MAY DIFFER FROM BASE'] += 1
+            if not any(SHA.search(ln.split('MAY DIFFER FROM BASE', 1)[1]) for ln in stale):
+                rep.fail(f'{sid}: MAY DIFFER FROM BASE names no commit since the screenshot run')
+            if 'CD-STALE' not in body:
+                rep.fail(f'{sid}: MAY DIFFER FROM BASE without CD-STALE')
+    bdir = root / 'baseline'
+    if bdir.is_dir():
+        for f in sorted(bdir.glob('*.png')):
+            if f'baseline/{f.name}' not in paired:
+                rep.note(f'baseline/{f.name} is in the folder and paired with no source')
+    rep.note(f'screen sections {len(sections)}: captured {counts["captured"]}, CODE ONLY {counts["CODE ONLY"]}, '
+             f'MAY DIFFER FROM BASE {counts["MAY DIFFER FROM BASE"]}; '
+             + (f'{compared} captures compared byte for byte with {clone}' + (f' at {commit}' if commit else '')
+                if clone else 'not compared (no --screens)'))
+    return rep.done()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -1463,11 +1588,13 @@ def main(argv=None):
     s = sub.add_parser('delegated'); s.add_argument('notebook'); s.add_argument('--since')
     s = sub.add_parser('logline'); s.add_argument('notebook'); s.add_argument('entry'); s.add_argument('--now', help=argparse.SUPPRESS)
     s = sub.add_parser('names'); s.add_argument('lane'); s.add_argument('--plan', nargs='+', required=True)
+    s = sub.add_parser('baseline'); s.add_argument('baseline'); s.add_argument('--screens')
     a = p.parse_args(argv)
     return {'ids': cmd_ids, 'trace': cmd_trace, 'workflow': cmd_workflow, 'corners': cmd_corners,
             'coverage': cmd_coverage, 'storyboard': cmd_storyboard, 'paths': cmd_paths,
             'context': cmd_context, 'amends': cmd_amends, 'plain': cmd_plain, 'score': cmd_score, 'compare': cmd_compare, 'budget': cmd_budget,
-            'delegated': cmd_delegated, 'logline': cmd_logline, 'names': cmd_names}[a.cmd](a)
+            'delegated': cmd_delegated, 'logline': cmd_logline, 'names': cmd_names,
+            'baseline': cmd_baseline}[a.cmd](a)
 
 
 if __name__ == '__main__':
