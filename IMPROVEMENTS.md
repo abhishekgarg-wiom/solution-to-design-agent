@@ -165,3 +165,32 @@ Test 3 showed the compile itself takes about 75 seconds; the 30 to 53 minute "bu
 | T-144 | A one-door fix recaptured about 60 screens | A pixel diff first; only screens that really differ are recaptured |
 | T-145, T-148 | After the overnight stall nobody was told; resuming after the outage had no steps | An overrun line for people; a resume checklist |
 | T-147 | Fixing a plain block meant relaunching an independent checker | The operator rewrites the block and logs it |
+
+## Test 3, Phase 4 fixes
+| # | What the test found | What changed |
+|---|---|---|
+| T-154 (learning proposal 2) | The scorecard missed 21 answers written as "— name, time" (said 37 in 10; really 58 in 13) | Reads both forms, any time format; lists any ruling line it cannot read |
+| T-151, T-156 | The builder's last word answers were not in the accepted test app | Words answered at Review 3 go in by script, are rechecked and rebuilt before the yes is recorded |
+| T-153 | The learning helper assumed it could write into the procedure folder | When the folder is read-only it writes into the run, with the target path |
+| — | No fair way to compare two runs | `s2dcheck compare` puts two runs side by side from their logs |
+
+## Test 4, Phase 1 fixes (lean version)
+| # | What the test found | What changed |
+|---|---|---|
+| T4-2 | A stretch helper could end its reply while its own helpers were still running | It waits for them, with a timeout |
+| T4-3, T4-9 | A local page can't save the builder's marks | The message says so and lists every other choice under "details" |
+| T4-7, T4-4 | A critic round could keep the same version number, so an out-of-date storyboard could slip through | A critic round always makes a new version; advice under a PASS is kept, not sent back |
+| T4-8 | No example for the PM's question note | Example 6: up to 5 big ones first, numbered, our guess in brackets |
+| T4-5, T4-10, T4-1 | Small unclear spots (first idea vs the workflow start, two different closings, an old count of overrides) | Clarified |
+| T4-12 | The message relabelled options, so "3A" could be recorded as the wrong option | The letter map is logged; every ruling names the plan's own letter |
+| T4-13, T4-14, T4-19, T4-22 | Unclear how to read a mixed reply; a conflicting answer was applied | Typed picks are rulings; an explicit request beats "as you suggest"; only clear answers are applied; a builder wish that breaks a company rule goes to the rule's owner through the PM |
+| T4-S5 | Early drafts were thrown away because one line changed | Promotion compares only what the draft used; a few changed rows are redone, the rest kept |
+| T4-S2 | Early screen drafts had placeholder attention slots | Attention and language may run in the early stretch |
+| T4-S4, T4-15, T4-20, T4-21 | Helpers skipped their rule reading under time pressure; small gaps for stretch helpers | "Never trade reading for speed"; drift check on resume; rulings only in the notebook; message files exempt from the plain block |
+| T4-32, T4-31, T4-25, T4-28, T4-27 | After an amendment, the plain file name held an unconfirmed draft; lock stamps used the writing time | The plain name is always the record (drafts are named `-draft`); stamps use the time of the person's words |
+| T4-40 | The draft screens simplified a shipped screen (the net-box return), found only at Phase 2 | Extended shipped screens are drawn as the code says they are today |
+| T4-37 | The same owner question went round three times | A PM naming the owner is taken as clear, with a written-confirmation condition; never a third ask |
+| T4-36, T4-41, T4-39, T4-29, T4-38 | Times typed by hand; one departure under several ids; missing log forms | Time from `date` on every log write; one id per departure; new log forms |
+| T4-23, T4-33 | The plan page was built by throwaway scripts that broke 3 times, with false "missing" alarms | `solution-workflow-board/build_board.py`: reads by structure, self-checks the page cell by cell (23 tests; both real runs build with 0 misses) |
+| (found by the page builder) | The checker stopped reading a table at a blank line, so it skipped 31 of test 4's trace rows | Tables continue across blank lines (55 of 55 rows read) |
+| Test 4 Review 2 (builder's catch) | The agent suggested "रुका" for pause; today's app already says "नेट रुका हुआ है" for a lapsed recharge | Override 14 + `words_sync.py uses`: every new word is searched in today's app first; a used word is never suggested |
