@@ -16,6 +16,7 @@ whether a flow or a design is right (that is solution-critic-agent's lane).
   s2dcheck.py plain RUN_DIR                                every .md the run wrote opens in plain words (talking-to-people.md §4b)
   s2dcheck.py score MISSION_NOTEBOOK.md [--out RUN_SCORE.md]   the run's scorecard from its gate log (learning-agent reads it)
   s2dcheck.py delegated MISSION_NOTEBOOK.md [--since TS]   the RULING … under DELEGATION lines in §5 (the "settled without asking you (N)" count)
+  s2dcheck.py promised MISSION_NOTEBOOK.md                 every RULING that promises a later lane ("before E11") has that lane's LAUNCHED/DONE line in time
   s2dcheck.py budget [--map READING_MAP.json]              what each role reads at the start stays within its budget
   s2dcheck.py logline MISSION_NOTEBOOK.md "ENTRY"          write one gate-log line into §5, stamped by the clock; refuses one out of order or ahead of it
   s2dcheck.py names LANE_FILE --plan FILE [FILE ...]       names (screens, states, keys, components) a lane file uses that no plan file gives
@@ -1027,19 +1028,30 @@ KEPT_STAMP = re.compile(r'\.\d{8}-\d{4}\.')   # a kept old copy: X.20261202-2143
 PLAIN_SKIP = re.compile(r'(^|/)(handoff|source|pass-F|_operator|prototype|_speculative)(/|$)|^SOLUTION_PACKAGE\.md$|\.\d{8}-\d{4}\.[^/]*$')
 
 
+def kit_generated(name, lines):
+    """A file the apk-handoff kit writes and forbids editing (test 5, T5-50): the parity report (*.parity.md),
+    the review file (build_handoff.py's OUT.md) and the truth file (apk_truth.py's APK_TRUTH.md)."""
+    head = '\n'.join(lines[:4])
+    return (name.endswith('.parity.md') or head.startswith(('# Parity — ', '# APK truth — '))
+            or ('review file' in head and 'written by `build_handoff.py`' in head))
+
+
 def cmd_plain(a):
     """Every .md the run wrote opens, under its first line, with the plain-words block, and the block uses no codes.
     The hand-over (handoff/, SOLUTION_PACKAGE.md), the PRD in source/, the frozen pass-F copies and kept old reports
-    are skipped."""
+    are skipped, and so are the files the apk-handoff kit writes (kit_generated)."""
     rep = Report('plain')
     run = Path(a.run)
-    n = 0
+    n, gen = 0, []
     for md in sorted(run.rglob('*.md')):
         rel = md.relative_to(run).as_posix()
         if PLAIN_SKIP.search(rel):
             continue
-        n += 1
         lines = md.read_text(encoding='utf-8').splitlines()
+        if kit_generated(md.name, lines):
+            gen.append(rel)
+            continue
+        n += 1
         # the block sits under the title; a status stamp may come before the title (spec files: line 1 is the stamp)
         start = 1
         if lines and not lines[0].startswith('#'):
@@ -1063,6 +1075,8 @@ def cmd_plain(a):
             for code in sorted(set(m.group(0) for m in PLAIN_CODES.finditer(ln))):
                 rep.fail(f'{rel}: the plain block uses the code "{code}"; say it in plain words')
     rep.note(f'{n} files read')
+    if gen:
+        rep.note(f'{len(gen)} written by the apk-handoff kit, skipped (never hand-edited): {", ".join(gen)}')
     return rep.done()
 
 
@@ -1308,6 +1322,75 @@ def cmd_delegated(a):
     return 1 if loose else 0
 
 
+PROMISE = re.compile(r'\bbefore\s+(E\d+[a-z]?)\b|\bwill\s+(?:check|see|review|confirm|measure)\b'
+                     r'|\blane\s+(?:checks|sees|reviews|confirms|measures)\b|\bnote to the\b', re.I)
+LANE_NAME = re.compile(r'\b(?:the\s+)?([A-Za-z][\w-]*)\s+lane\b')
+WILL_CHECK = re.compile(r'\b([A-Za-z][\w-]*?)(?:-agent)?\s+will\s+(?:check|see|review|confirm|measure)\b')
+NOT_LANE = {'the', 'a', 'an', 'this', 'that', 'same', 'next', 'own', 'one', 'other', 'it', 'we', 'i', 'they', 'he',
+            'she', 'you', 'who', 'which', 'builder', 'someone', 'later', 'each', 'every', 'lane'}
+
+
+def cmd_promised(a):
+    """RULING lines in the gate log that promise a later lane ("measurement lane checks before E11", "the copy lane
+    will check", "note to the X lane before E11"), and whether that lane has a LAUNCHED, RESUMED or DONE line
+    naming it before the stage the promise names (E11 when none). Fails for each promise no such line keeps
+    (test 5, T5-42: three rulings promised the measurement lane before E11; it never ran). With no line for that
+    stage yet, the whole log is read: run it just before launching the stage."""
+    import datetime as dt
+    text = read(a.notebook)
+    log = []
+    for ln in text.splitlines():
+        m = LOG_LINE.match(ln.strip())
+        if m:
+            log.append((dt.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M'), m.group(1), m.group(2)))
+    log.sort(key=lambda x: x[0])                       # stable: file order within a minute
+    rep = Report('promised')
+    stage_at = {}
+
+    def first_line(stage):
+        if stage not in stage_at:
+            st = re.compile(rf'^(?:(?:LAUNCHED|RESUMED)\b[^—]*?\((?:[^)]*\W)?{stage}\b|{stage}\b)')
+            stage_at[stage] = next((i for i, (_, _, e) in enumerate(log) if st.search(e)), None)
+        return stage_at[stage]
+
+    def head(entry):
+        h = entry.split(' — ')[0]
+        return h.split(' from `')[0]
+
+    n = 0
+    for i, (t, ts, entry) in enumerate(log):
+        if not entry.startswith('RULING'):
+            continue
+        if not PROMISE.search(entry):
+            continue
+        rid = entry.split()[1] if len(entry.split()) > 1 else entry
+        if any(re.search(r'RULING\s+' + re.escape(rid) + r'\b.*\bwithdrawn\b', e) for _, _, e in log[i + 1:]):
+            continue
+        lanes = [m.group(1) for m in LANE_NAME.finditer(entry)] + [m.group(1) for m in WILL_CHECK.finditer(entry)]
+        lanes = list(dict.fromkeys(x for x in lanes if x.lower() not in NOT_LANE))
+        if not lanes:
+            continue
+        sm = re.search(r'\bbefore\s+(E\d+[a-z]?)\b', entry, re.I)
+        stage = sm.group(1).upper() if sm else 'E11'
+        cut = first_line(stage)
+        upto = log[:cut] if cut is not None else log
+        for lane in lanes:
+            n += 1
+            word = re.compile(r'(?<![\w])' + re.escape(lane) + r'(?![\w])', re.I)
+            kept = next(((lts, e) for _, lts, e in upto
+                         if re.match(r'(LAUNCHED|RESUMED)\b', e) and word.search(head(e))
+                         or re.search(r'\bDONE\b', head(e)) and word.search(head(e))), None)
+            where = f'before {stage}' + ('' if cut is not None else f' (no {stage} line yet: whole log read)')
+            if kept:
+                print(f'  {ts} · {rid}: {lane} lane {where} → kept: {kept[0]} · {_short(kept[1], 80)}')
+            else:
+                print(f'  {ts} · {rid}: {lane} lane {where} → NOT RUN')
+                rep.fail(f'{rid} ({ts}) promises the {lane} lane {where}, and no LAUNCHED/RESUMED/DONE line names it: '
+                         f'launch it in time, or withdraw the ruling (`RULING {rid} line is withdrawn`) and rule again without the promise')
+    rep.note(f'{n} promise(s) read')
+    return rep.done()
+
+
 FULL_TS = re.compile(r'\b(\d{4}-\d\d-\d\d) (\d\d:\d\d)\b')
 BARE_TS = re.compile(r'(?<![\d:-])(\d\d):(\d\d)(?![\d:])')
 
@@ -1353,6 +1436,10 @@ def cmd_logline(a):
         print('logline: REFUSED — nothing written')
         return 1
     line = f'- {now:%Y-%m-%d %H:%M} · {entry}'
+    if a.dry_run:   # the stamp the line would get, for a file that must cite it first (a lock stamp)
+        print(line)
+        print('logline: dry run, nothing written')
+        return 0
     body = text[m5.start(1):m5.end(1)]
     keep = body.rstrip('\n')
     tail = body[len(keep):] or '\n'
@@ -1368,7 +1455,8 @@ def cmd_logline(a):
 
 
 NAME_TOKEN = re.compile(r'`([^`\s]+)`')
-NAME_SHAPE = re.compile(r'^(?:[a-z][a-z0-9_]*(?:[.-][a-z0-9_]+)+|[A-Z][A-Z0-9_]+(?:_[A-Z0-9]+)+|S-\d+[a-z]?|HF-\d+|Wiom[A-Z]\w+)$')
+JSON_NAME_KEYS = {'id', 'screen', 'state', 'part', 'component', 'key', 'slot', 'from', 'to'}
+NAME_SHAPE = re.compile(r'^(?:[a-z][A-Za-z0-9_]*(?:[.-][A-Za-z0-9_]+)+|[a-z]+[A-Z][A-Za-z0-9]*|[A-Z][A-Z0-9_]+(?:_[A-Z0-9]+)+|S-\d+[a-z]?|HF-\d+|Wiom[A-Z]\w+)$')
 NOT_NAME = re.compile(r'\.(?:md|kt|kts|java|json|xml|png|html|py|sh|txt|gradle)$|/'
                       r'|^(?:text|bg|stroke|icon|space|radius|shadow|elevation|motion|duration|easing|font|type|chat\.bg)[.-]')   # design-system tokens
 
@@ -1382,15 +1470,37 @@ def cmd_names(a):
     plan = '\n'.join(read(p) for p in a.plan)
     lane = read(a.lane)
     seen, rep = {}, Report(f'names {Path(a.lane).name}')
+    is_json = a.lane.endswith('.json')
+    if is_json:
+        # A storyboard or flow file: its names are the values of id-like keys, written here as `name` lines.
+        try:
+            data = json.loads(lane)
+        except ValueError as x:
+            print(f'names: FAIL — {a.lane} is not JSON: {x}')
+            return 1
+        found = []
+        def walk(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in JSON_NAME_KEYS and isinstance(v, str):
+                        found.append(v)
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(data)
+        lane = '\n'.join(f'`{v}`' for v in found)
     for i, ln in enumerate(lane.splitlines(), 1):
         for tok in NAME_TOKEN.findall(ln):
             tok = tok.strip('.,;:()')
-            if tok in seen or NOT_NAME.search(tok) or not NAME_SHAPE.match(tok):
+            if tok in seen or NOT_NAME.search(tok) or not (is_json and re.match(r'^[A-Za-z][\w.-]+$', tok) and not re.match(r'^[A-Z]{1,6}-[A-Z0-9-]+$', tok) or NAME_SHAPE.match(tok)):
                 continue
             seen[tok] = i
             if not re.search(r'(?<![\w-])' + re.escape(tok) + r'(?![\w-])', plan):   # a short form (`.a.b`) counts
                 rep.fail(f'line {i}: `{tok}` is in no plan file: raise it as a name this lane made up, or point to where the plan gives it')
     rep.note(f'{len(seen)} names read; plan files: {", ".join(Path(p).name for p in a.plan)}')
+    if not seen and lane.strip():
+        rep.fail('0 names read from a file that has content: the check cannot see this file\'s names, so it proves nothing; check them by hand and say so')
     return rep.done()
 
 
@@ -1586,14 +1696,15 @@ def main(argv=None):
     s = sub.add_parser('compare'); s.add_argument('a'); s.add_argument('b'); s.add_argument('--a-name', default='A'); s.add_argument('--b-name', default='B'); s.add_argument('--out')
     s = sub.add_parser('budget'); s.add_argument('--map')
     s = sub.add_parser('delegated'); s.add_argument('notebook'); s.add_argument('--since')
-    s = sub.add_parser('logline'); s.add_argument('notebook'); s.add_argument('entry'); s.add_argument('--now', help=argparse.SUPPRESS)
+    s = sub.add_parser('promised'); s.add_argument('notebook')
+    s = sub.add_parser('logline'); s.add_argument('notebook'); s.add_argument('entry'); s.add_argument('--now', help=argparse.SUPPRESS); s.add_argument('--dry-run', action='store_true')
     s = sub.add_parser('names'); s.add_argument('lane'); s.add_argument('--plan', nargs='+', required=True)
     s = sub.add_parser('baseline'); s.add_argument('baseline'); s.add_argument('--screens')
     a = p.parse_args(argv)
     return {'ids': cmd_ids, 'trace': cmd_trace, 'workflow': cmd_workflow, 'corners': cmd_corners,
             'coverage': cmd_coverage, 'storyboard': cmd_storyboard, 'paths': cmd_paths,
             'context': cmd_context, 'amends': cmd_amends, 'plain': cmd_plain, 'score': cmd_score, 'compare': cmd_compare, 'budget': cmd_budget,
-            'delegated': cmd_delegated, 'logline': cmd_logline, 'names': cmd_names,
+            'delegated': cmd_delegated, 'promised': cmd_promised, 'logline': cmd_logline, 'names': cmd_names,
             'baseline': cmd_baseline}[a.cmd](a)
 
 
