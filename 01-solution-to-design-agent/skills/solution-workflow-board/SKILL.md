@@ -5,7 +5,7 @@ description: S4c of the Solution to Design Agent - renders SOLUTION_WORKFLOW.md 
 
 # Solution workflow board: S4c, show the workflow
 
-Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-23). Flags: `WB-`. Paths are relative to the root of `Solution to Design V2.0/`.
+Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-23). Flags: `WB-`. Paths are relative to the root of `Solution to Design V3.0/`.
 
 This skill puts you in the workflow-board lane: render the workflow so the builder, designers and PMs can read it on a laptop or a phone. The page opens with the Review brief, the decision-ready part; every technical section sits in one folded "Details for the team", closed by default. From v1.4 the builder decides on the storyboard page (solution-storyboard, Gate W·V), which links here for the workflow in full: the trace map, the critic's findings, out of scope and the build notes. The page is a **view**: the files stay the source, and the builder confirms the file's version, never the page.
 

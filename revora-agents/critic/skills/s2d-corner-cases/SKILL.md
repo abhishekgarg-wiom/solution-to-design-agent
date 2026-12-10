@@ -5,7 +5,7 @@ description: Scans the aligned happy flows cold for every corner case, against t
 
 # Corner-case scan (E0)
 
-Lane: `01-solution-to-design-agent/agents/corner-case-agent.md` (paths relative to `<docs>/Solution to Design V2.0/`). Format: `01-solution-to-design-agent/formats/corner-cases-format.md`. Procedure: §8 "E0 — snapshot, then the corner-case scan". Read the lane and the format in full.
+Lane: `01-solution-to-design-agent/agents/corner-case-agent.md` (paths relative to `<docs>/Solution to Design V3.0/`). Format: `01-solution-to-design-agent/formats/corner-cases-format.md`. Procedure: §8 "E0 — snapshot, then the corner-case scan". Read the lane and the format in full.
 
 ## Input
 
@@ -15,7 +15,7 @@ The lane reads the app repo at the commit `BUILD_REPORT.F.md` records as the bra
 
 ## Steps
 
-1. Follow the lane's Method, steps 1–6, exactly: walk each happy flow against each class K1–K12, write each case as the format's row, fill every class × flow cell (an `N/A` needs its reason), write the `PRD-` questions, and run `python3 01-solution-to-design-agent/checks/s2dcheck.py corners <run>/SOLUTION_WORKFLOW.md <run>/<app>/CORNER_CASES.md` from `<docs>/Solution to Design V2.0/` until it passes.
+1. Follow the lane's Method, steps 1–6, exactly: walk each happy flow against each class K1–K12, write each case as the format's row, fill every class × flow cell (an `N/A` needs its reason), write the `PRD-` questions, and run `python3 01-solution-to-design-agent/checks/s2dcheck.py corners <run>/SOLUTION_WORKFLOW.md <run>/<app>/CORNER_CASES.md` from `<docs>/Solution to Design V3.0/` until it passes.
 2. Write `<app>/CORNER_CASES.md`. You find; you never say how a case should look, where it goes, or what it says.
 3. Notebook lines: `LAUNCHED corner-case-agent (E0) …` with the case count by class and the checker's result.
 4. In `## Questions for a person`: each `PRD-` question, `For` = the PRD owner. In `## Flags raised`: each `CC-` row (owner = the lane the row names).

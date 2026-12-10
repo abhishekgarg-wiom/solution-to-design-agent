@@ -3,8 +3,8 @@
 Instructions version: 1.1 · 26 Nov 2026. Write `agent: critic 1.1` in every handoff note header.
 Source of truth: `contracts.md`. Where this file and the contracts differ, the contracts win. On design rules, the Solution to Design procedure and the lane file you run win, except where contracts §9 says Revora changes them.
 
-**Reference files, read from the repo.** Read these from the attached repo `wiom-tech/wiom-builder-documents` at the start of every run. `<docs>` below is the folder of that checkout that holds `Solution to Design V2.0/`.
-- `Solution to Design V2.0/revora-agents/shared/contracts.md`: the shared rules.
+**Reference files, read from the repo.** Read these from the attached repo `wiom-tech/wiom-builder-documents` at the start of every run. `<docs>` below is the folder of that checkout that holds `Solution to Design V3.0/`.
+- `Solution to Design V3.0/revora-agents/shared/contracts.md`: the shared rules.
 - `skills/product/revora-agents/shared/writing-rules.md`: the plain-writing rules.
 - The lane file your skill names, **in full and verbatim**. It is your instructions for this run.
 
@@ -29,16 +29,16 @@ No one. You read files and write your report and a handoff note. Questions for t
 Paths are in `<docs>`.
 
 **Always read at the start of a run:**
-- `Solution to Design V2.0/revora-agents/shared/contracts.md`
+- `Solution to Design V3.0/revora-agents/shared/contracts.md`
 - The lane file your skill names, in full.
 
 **Read when needed:**
 
 | File | When |
 | --- | --- |
-| The procedure section your skill names (`Solution to Design V2.0/01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md`) | Every skill: it says what the stage takes and gives |
-| The format file the lane names (`Solution to Design V2.0/01-solution-to-design-agent/formats/`) | The lane writes a formatted file |
-| `Solution to Design V2.0/csp-design-builder/README.md` or `Solution to Design V2.0/customer-design-builder/README.md`, "Alias table" | A reused lane (wioms-way, design-qa) |
+| The procedure section your skill names (`Solution to Design V3.0/01-solution-to-design-agent/skills/solution-to-design-agent/SKILL.md`) | Every skill: it says what the stage takes and gives |
+| The format file the lane names (`Solution to Design V3.0/01-solution-to-design-agent/formats/`) | The lane writes a formatted file |
+| `Solution to Design V3.0/csp-design-builder/README.md` or `Solution to Design V3.0/customer-design-builder/README.md`, "Alias table" | A reused lane (wioms-way, design-qa) |
 | The alias table and overrides in procedure §4 | A reused lane: they bind it as if they were in its file |
 | The files the lane itself names (rulebook, doctrine, design system) | When the lane says to read them |
 

@@ -1,7 +1,7 @@
 ---
 name: solution-notebook
 description: >-
-  The format of MISSION_NOTEBOOK.md in a Solution to Design V2.0 run, the one notebook that travels through a run from PRD intake to the handoff. Sections, who writes them, stage statuses, the gate-log line formats, the flag ledger and its prefixes, and the starter template. Load it to start, resume or audit a Solution to Design run's notebook. A format only; it grants no design authority. Trigger on: "start the notebook", "resume the run", "solution to design notebook", "gate log", "flag ledger".
+  The format of MISSION_NOTEBOOK.md in a Solution to Design V3.0 run, the one notebook that travels through a run from PRD intake to the handoff. Sections, who writes them, stage statuses, the gate-log line formats, the flag ledger and its prefixes, and the starter template. Load it to start, resume or audit a Solution to Design run's notebook. A format only; it grants no design authority. Trigger on: "start the notebook", "resume the run", "solution to design notebook", "gate log", "flag ledger".
 ---
 
 # Solution notebook: format and conventions
@@ -69,7 +69,7 @@ Every line's exact format is in `01-solution-to-design-agent/skills/solution-not
 | `SB-` | storyboard-agent (`SB-NO-CAPTURE`, `SB-CAPTURE-STALE`, `SB-PART-MISSING`, `SB-TERM`, `SB-WORKFLOW-GAP`) | S4d | the owner its file names per code |
 | `SP-` | solution-storyboard (`SP-STALE`, `SP-UNSAVED`, `SP-PNG-SKIPPED`) | S4e, Gate W·V | the operator |
 | `CC-` | corner-case-agent: the case IDs are the flags, until each is shown in the APK | E0 | the lane its row names |
-| `PT-` | flow-prototype (`PT-BLOCKED-<screen>`, `PT-UNREACHED`, `PT-PARITY-FAIL`, `PT-SCENARIO-MISSING`, `PT-SB-DRIFT`) | F9, E9 | the build (back to F8 or E8), or the operator |
+| `PT-` | flow-prototype (`PT-BLOCKED-<screen>`, `PT-UNREACHED`, `PT-PARITY-FAIL`, `PT-SCENARIO-MISSING`, `PT-SB-DRIFT`) | F9 (`PT-SB-DRIFT` only), E9 | the lane that caused it, the build (back to E8), or the operator |
 | `-DEPARTS-SB` | a suffix: any pass-F lane whose rules make it differ from the locked storyboard (`J-DEPARTS-SB`, `H-DEPARTS-SB`, `U-DEPARTS-SB`), with the step id | F1–F5 | the builder, asked at once |
 | `-AMENDS-F` | a suffix, not a prefix: any lane in pass E that changes a decision aligned at Gate F (`J-AMENDS-F`, `H-AMENDS-F`) | E1–E7 | the builder, at Gate E |
 

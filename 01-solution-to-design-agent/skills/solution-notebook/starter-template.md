@@ -12,7 +12,7 @@ Part of `01-solution-to-design-agent/skills/solution-notebook/SKILL.md` (its §7
 > - **Running now:** <what the agent is doing> (or "nothing")
 > - **Waiting on:** <who, for what> (or "nobody")
 
-Folder:          Solution to Design V2.0 (<repo> @ <commit>, or the line in its `VERSION` file)
+Folder:          Solution to Design V3.0 (<repo> @ <commit>, or the line in its `VERSION` file)
 Run dir:         design-runs/<slug>/
 Procedure:       <top version in CHANGELOG.md, e.g. v1.6> (the scorecard ties the run's numbers to it)
 Builder:         <name> (holds Review 2 and the DD- rulings; signs the others too when an owner of the app)

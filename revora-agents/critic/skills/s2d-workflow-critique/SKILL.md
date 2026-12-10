@@ -5,7 +5,7 @@ description: Checks cold whether SOLUTION_WORKFLOW.md is faithful to the PRD bef
 
 # Workflow critique (S4b)
 
-Lane: `01-solution-to-design-agent/agents/solution-critic-agent.md`, "Verdicts", "WORKFLOW mode" and "Hard rules" (paths relative to `<docs>/Solution to Design V2.0/`). Procedure: §7 "S4, S4b, S4c". Read the lane in full.
+Lane: `01-solution-to-design-agent/agents/solution-critic-agent.md`, "Verdicts", "WORKFLOW mode" and "Hard rules" (paths relative to `<docs>/Solution to Design V3.0/`). Procedure: §7 "S4, S4b, S4c". Read the lane in full.
 
 ## Input
 
@@ -14,7 +14,7 @@ Lane: `01-solution-to-design-agent/agents/solution-critic-agent.md`, "Verdicts",
 ## Steps
 
 1. Run WORKFLOW mode exactly as the lane says, items 1–7: nothing invented, nothing dropped, the split, decisions really open, entry points real, extend what ships, and the checker:
-   `python3 01-solution-to-design-agent/checks/s2dcheck.py workflow <run>/PRD_TRACE.md <run>/SOLUTION_WORKFLOW.md`, run from `<docs>/Solution to Design V2.0/`.
+   `python3 01-solution-to-design-agent/checks/s2dcheck.py workflow <run>/PRD_TRACE.md <run>/SOLUTION_WORKFLOW.md`, run from `<docs>/Solution to Design V3.0/`.
 2. Write `WORKFLOW_CRITIQUE.md` with the lane's header line (`Mode: WORKFLOW · on SOLUTION_WORKFLOW.md v<n>.r<k>`), the verdict (PASS, PUSHBACK or BLOCK), the findings, and the questions for the builder at Gate W·V. An earlier critique: move it to `WORKFLOW_CRITIQUE.<YYYYMMDD-HHMM>.md` first. A critique already there for this exact revision: `Next: blocked: SOLUTION_WORKFLOW.md already critiqued at v<n>.r<k>`.
 3. Do not head the report `IN-SESSION` (contracts RV-1).
 4. Notebook lines: `LAUNCHED solution-critic-agent (S4b) …` and the verdict.

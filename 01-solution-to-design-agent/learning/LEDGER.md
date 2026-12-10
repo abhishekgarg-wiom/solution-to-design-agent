@@ -1,4 +1,4 @@
-# Learning ledger — Solution to Design V2.0
+# Learning ledger — Solution to Design V3.0
 > **In plain words** · The agent's memory across runs: how each run went, what keeps going wrong, which changes are being tried, and whether they worked.
 > - **What it says:** one run so far (the first CSP run). Its numbers are the bar every later run is measured against. Ten changes from the latest version are being tried.
 > - **What's still open:** whether those changes work. The next real run will tell.

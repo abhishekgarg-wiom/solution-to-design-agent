@@ -5,7 +5,7 @@ description: Checks cold whether the PRD is designable for an app and whether PR
 
 # PRD critique (S1b)
 
-Lane: `01-solution-to-design-agent/agents/solution-critic-agent.md`, "Verdicts", "PRD mode" and "Hard rules" (paths relative to `<docs>/Solution to Design V2.0/`). Procedure: §7 "S1, S1b". Read the lane in full: it is your instructions.
+Lane: `01-solution-to-design-agent/agents/solution-critic-agent.md`, "Verdicts", "PRD mode" and "Hard rules" (paths relative to `<docs>/Solution to Design V3.0/`). Procedure: §7 "S1, S1b". Read the lane in full: it is your instructions.
 
 ## Input
 

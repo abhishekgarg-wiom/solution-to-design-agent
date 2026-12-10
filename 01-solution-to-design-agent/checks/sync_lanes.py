@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Copy in (--build) or verify (default) the V2.0 lanes and the org context this folder runs on.
 
-    python3 "Solution to Design V2.0/01-solution-to-design-agent/checks/sync_lanes.py"          verify
-    python3 "Solution to Design V2.0/01-solution-to-design-agent/checks/sync_lanes.py" --build  copy, then verify
+    python3 "Solution to Design V3.0/01-solution-to-design-agent/checks/sync_lanes.py"          verify
+    python3 "Solution to Design V3.0/01-solution-to-design-agent/checks/sync_lanes.py" --build  copy, then verify
 
-Solution to Design V2.0 runs the Implementation Design Agent's lanes of Wiom Unified Design
+Solution to Design V3.0 runs the Implementation Design Agent's lanes of Wiom Unified Design
 Builder (C+I) V2.0. They are copied into this folder as csp-design-builder/ and
 customer-design-builder/, so the folder carries everything it runs. The source stays in V2.0:
 edit the lanes there, then run --build here.
@@ -35,7 +35,7 @@ import subprocess
 import sys
 import tempfile
 
-FOLDER = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # Solution to Design V2.0/
+FOLDER = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # Solution to Design V3.0/
 REPO = os.path.dirname(FOLDER)
 V2 = os.path.join(REPO, "Wiom Unified Design Builder (C+I) V2.0")
 SPLIT = os.path.join(V2, "00-router", "split-packages.py")

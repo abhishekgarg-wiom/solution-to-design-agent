@@ -55,4 +55,4 @@ Rules: plain words · no customer personal data · no secrets · people by role 
 
 ## Overall
 - **The most useful changes, best first:** (1) review on a working prototype with switches, not on documents; (2) a plain Review 1 brief and a Review 1 ticket for the design owner; (3) catch conflicts with linked tickets before hand-over.
-- **Pull request:** sent with the builder's OK (2026-12-07).
+- **Pull request:** https://github.com/abhishekgarg-wiom/solution-to-design-agent/pull/1 (sent with the builder's OK, 2026-12-07)

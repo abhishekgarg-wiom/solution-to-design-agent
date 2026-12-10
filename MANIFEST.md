@@ -1,4 +1,4 @@
-# MANIFEST — Solution to Design V2.0
+# MANIFEST — Solution to Design V3.0
 
 Status: v2.0 DRAFT, awaiting Ashish Agrawal's lock · Built 2026-11-23 (pass-E and happy-flow speed-ups 2026-11-25; the storyboard at Gate W·V 2026-11-26; the agent owns the solution within its mandate 2026-11-30; shipped screens from the screenshot repos 2026-12-01; plain words, phase files and stretches 2026-12-02; lean start reads 2026-12-04; the Review 1 working prototype 2026-12-05) in `wiom-tech/wiom-builder-documents`. Self-contained: everything a run reads is in this folder, except the app repos it builds and reads.
 

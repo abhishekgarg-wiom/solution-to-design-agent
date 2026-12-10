@@ -9,7 +9,7 @@ Procedure: §4 (the launch block, the alias table, the eight overrides), §6 (th
 - CSP: `<CSP>/02-implementation-design-agent/skills/implementation-design-agent/SKILL.md`
 - Customer: `<CUS>/02-implementation-design-agent/skills/customer-implementation-design-agent/SKILL.md` (also "The I3→I4 checkpoints" and "The chat-key belief gate")
 
-Paths are relative to `<docs>/Solution to Design V2.0/`. The lane files are in the procedure's §3 Lane Map. You apply each lane yourself, one at a time, from its file read in full (contracts RV-1).
+Paths are relative to `<docs>/Solution to Design V3.0/`. The lane files are in the procedure's §3 Lane Map. You apply each lane yourself, one at a time, from its file read in full (contracts RV-1).
 
 ## Input
 

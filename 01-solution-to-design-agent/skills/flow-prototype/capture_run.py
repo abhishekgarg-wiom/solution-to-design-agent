@@ -86,7 +86,7 @@ import threading
 import time
 from pathlib import Path
 
-FOLDER = Path(__file__).resolve().parents[3]           # Solution to Design V2.0/
+FOLDER = Path(__file__).resolve().parents[3]           # Solution to Design V3.0/
 KITS = {
     'customer': FOLDER / 'customer-design-builder/02-implementation-design-agent/skills/customer-apk-handoff/kit/capture.py',
     'csp': FOLDER / 'csp-design-builder/02-implementation-design-agent/skills/apk-handoff/kit/capture.py',

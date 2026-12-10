@@ -5,7 +5,7 @@ description: Builds the locked design of a pass into the app as a mock APK on th
 
 # Build (F8, E8, and rebuilds)
 
-Lanes (paths relative to `<docs>/Solution to Design V2.0/`):
+Lanes (paths relative to `<docs>/Solution to Design V3.0/`):
 - CSP: `<CSP>/02-implementation-design-agent/agents/ui-builder.md`; the I-procedure's I11 in `<CSP>/02-implementation-design-agent/skills/implementation-design-agent/SKILL.md`
 - Customer: `<CUS>/02-implementation-design-agent/agents/customer-ui-builder.md`; the I11 of `<CUS>/02-implementation-design-agent/skills/customer-implementation-design-agent/SKILL.md`
 

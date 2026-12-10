@@ -5,7 +5,7 @@ description: Finds what the app does today in the area the PRD touches, with fil
 
 # Today in the app (S2 code truth, S3 persona)
 
-Procedure: §7 "S2, S3", "The base commit"; §6 rows S2 and S3. Lanes, per app (paths relative to `<docs>/Solution to Design V2.0/`):
+Procedure: §7 "S2, S3", "The base commit"; §6 rows S2 and S3. Lanes, per app (paths relative to `<docs>/Solution to Design V3.0/`):
 
 | | CSP app | Customer app |
 | --- | --- | --- |

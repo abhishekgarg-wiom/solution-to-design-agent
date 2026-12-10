@@ -5,7 +5,7 @@ description: Writes the shipped-screen baseline for a run's app (CSP or customer
 
 # Shipped-screen baseline (S2; F1b, E1b top-ups)
 
-Lane: `<CSP>/00-shared/agents/code-truth-agent.md`, the "Shipped baseline" stage and "Output — `SHIPPED_BASELINE.md` (stage I1b)" (paths relative to `<docs>/Solution to Design V2.0/`), changed by **procedure override 16**: the captures come from the app's screenshot repo, never from a build. The customer side uses the same format, with `<CUS>/00-shared/agents/customer-code-truth-agent.md` for reading its code. The I-procedure's I1b row and "Extend the shipped screen; don't replace it" in `<CSP>/02-implementation-design-agent/skills/implementation-design-agent/SKILL.md`. Procedure: §4 override 16; §7 "S2, S3", "F1–F5" (F1b), "The base commit"; §8 (E1b).
+Lane: `<CSP>/00-shared/agents/code-truth-agent.md`, the "Shipped baseline" stage and "Output — `SHIPPED_BASELINE.md` (stage I1b)" (paths relative to `<docs>/Solution to Design V3.0/`), changed by **procedure override 16**: the captures come from the app's screenshot repo, never from a build. The customer side uses the same format, with `<CUS>/00-shared/agents/customer-code-truth-agent.md` for reading its code. The I-procedure's I1b row and "Extend the shipped screen; don't replace it" in `<CSP>/02-implementation-design-agent/skills/implementation-design-agent/SKILL.md`. Procedure: §4 override 16; §7 "S2, S3", "F1–F5" (F1b), "The base commit"; §8 (E1b).
 
 | App | Code (rows) | Screenshots (captures) |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Lane: `<CSP>/00-shared/agents/code-truth-agent.md`, the "Shipped baseline" stage
    - **No run shows it:** the section is `CODE ONLY`, with `CD-NO-CAPTURE` and the folders searched. Never build to capture it, and never draw it.
    - Names, numbers and addresses on a screenshot are Maestro test data: never written into a row as fact.
    - On a top-up, add sections; never rewrite earlier ones. After a base move (`RULING REPO-BASE … move`), re-pick the requested screens from the fresh screenshot commit and re-run the freshness check at the new base; keep the old rows and captures marked `superseded <ts>`, and add the new ones.
-6. **Check:** `python3 <docs>/Solution to Design V2.0/01-solution-to-design-agent/checks/s2dcheck.py baseline <app>/SHIPPED_BASELINE.md --screens <screenshot clone>`. Fix every FAIL line; record the result in `## Checks run`.
+6. **Check:** `python3 <docs>/Solution to Design V3.0/01-solution-to-design-agent/checks/s2dcheck.py baseline <app>/SHIPPED_BASELINE.md --screens <screenshot clone>`. Fix every FAIL line; record the result in `## Checks run`.
 7. **Package:** `<app>/baseline.zip` of `<app>/baseline/`, in the run folder, with its SHA-256.
 8. Notebook lines: `LAUNCHED code-truth-agent (S2 baseline | F1b | E1b) — out: SHIPPED_BASELINE.md …`, at S2 or after a base move `SCREENSHOTS <owner/repo> @ <commit> (<app>) — <n> flows, latest run <date>`, and `CHECK baseline <app> — …` with the screens captured, `CODE ONLY` and `MAY DIFFER FROM BASE`.
 

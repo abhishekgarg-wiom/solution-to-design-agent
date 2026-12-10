@@ -6,7 +6,7 @@ description: >-
 
 # Solution storyboard: S4e and Gate W·V, show the solution and take the review
 
-Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-26). Flags: `SP-`. Paths are relative to the root of `Solution to Design V2.0/`.
+Status: **v1.0 DRAFT, awaiting Ashish Agrawal's lock** (written 2026-11-26). Flags: `SP-`. Paths are relative to the root of `Solution to Design V3.0/`.
 
 **Not a review link (builder's rule, 2026-12-06).** Review 1 is signed off on the working prototype (`01-solution-to-design-agent/agents/review-prototype-agent.md`); this page is still built and published as a record and an input (for the prototype and for tech), but never sent for review. Picks, change notes and the lock come in the builder's chat reply ("Lock it" and their picks); §4 applies only when the builder marks the page anyway.
 
